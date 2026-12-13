@@ -1,0 +1,6 @@
+mutation ReturnBook($loanId: ID!) {
+  returnBook(loanId: $loanId) {
+    title
+    status
+  }
+}

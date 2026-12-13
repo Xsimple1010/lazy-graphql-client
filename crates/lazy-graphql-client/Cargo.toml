@@ -1,0 +1,17 @@
+[package]
+name = "lazy-graphql-client"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+lazy-graphql-macros.workspace = true
+graphql_client.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+futures-util.workspace = true
+
+[dev-dependencies]
+chrono.workspace = true

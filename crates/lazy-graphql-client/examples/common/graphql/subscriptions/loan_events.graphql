@@ -1,0 +1,22 @@
+subscription LoanEvents {
+  loanEvents {
+    __typename
+    ... on BookLoaned {
+      loan {
+        dueAt
+        book {
+          title
+        }
+        member {
+          name
+        }
+      }
+    }
+    ... on BookReturned {
+      returnedAt
+      book {
+        title
+      }
+    }
+  }
+}

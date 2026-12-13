@@ -1,0 +1,18 @@
+[workspace]
+resolver = "3"
+members = ["crates/lazy-graphql-client", "crates/lazy-graphql-macros"]
+default-members = ["crates/lazy-graphql-client"]
+
+[workspace.dependencies]
+lazy-graphql-macros = { path = "crates/lazy-graphql-macros" }
+graphql_client = { version = "0.16.1", features = ["reqwest"] }
+reqwest = { version = "0.13.5", features = ["json"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+chrono = { version = "0.4.46", features = ["serde"] }
+tokio-tungstenite = { version = "0.30.0", features = ["native-tls"] }
+futures-util = "0.3.34"
+tokio = { version = "1.54.2", features = ["full"] }
+syn = "3.0.10"
+quote = "1.0.47"
+proc-macro2 = "1.0.107"

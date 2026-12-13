@@ -1,0 +1,13 @@
+mutation CreateLoan($input: NewLoanInput!) {
+  createLoan(input: $input) {
+    id
+    dueAt
+    book {
+      title
+      status
+    }
+    member {
+      name
+    }
+  }
+}

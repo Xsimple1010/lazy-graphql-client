@@ -1,0 +1,22 @@
+query LibraryOverview($filter: BookFilter, $page: Int!, $perPage: Int!) {
+  books(filter: $filter, page: $page, perPage: $perPage) {
+    total
+    items {
+      id
+      title
+      author
+      year
+      status
+    }
+  }
+  overdueLoans {
+    id
+    dueAt
+    book {
+      title
+    }
+    member {
+      name
+    }
+  }
+}

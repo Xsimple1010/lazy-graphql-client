@@ -1,0 +1,75 @@
+# Schema fictício de uma biblioteca, usado apenas como exemplo.
+schema {
+  query: Query
+  mutation: Mutation
+  subscription: Subscription
+}
+
+"""Data e hora no formato RFC 3339."""
+scalar DateTime
+
+enum BookStatus {
+  AVAILABLE
+  LOANED
+}
+
+type Book {
+  id: ID!
+  title: String!
+  author: String!
+  year: Int
+  status: BookStatus!
+}
+
+type BookPage {
+  items: [Book!]!
+  total: Int!
+}
+
+type Member {
+  id: ID!
+  name: String!
+}
+
+type Loan {
+  id: ID!
+  book: Book!
+  member: Member!
+  dueAt: DateTime!
+}
+
+input BookFilter {
+  search: String
+  status: BookStatus
+}
+
+input NewLoanInput {
+  bookId: ID!
+  memberId: ID!
+  days: Int!
+}
+
+type BookLoaned {
+  loan: Loan!
+}
+
+type BookReturned {
+  book: Book!
+  returnedAt: DateTime!
+}
+
+union LoanEvent = BookLoaned | BookReturned
+
+type Query {
+  books(filter: BookFilter, page: Int!, perPage: Int!): BookPage!
+  overdueLoans: [Loan!]!
+}
+
+type Mutation {
+  createLoan(input: NewLoanInput!): Loan!
+  returnBook(loanId: ID!): Book!
+}
+
+type Subscription {
+  loanEvents: LoanEvent!
+}
