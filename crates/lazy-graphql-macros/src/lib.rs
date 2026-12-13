@@ -80,6 +80,10 @@ fn expand(args: Args) -> syn::Result<proc_macro2::TokenStream> {
     let mut out = quote! {
         // faz o rustc recompilar quando o schema mudar
         const _: &str = include_str!(#schema_abs);
+
+        // scalars prontos; um `type` local com o mesmo nome tem prioridade
+        #[allow(unused_imports)]
+        pub use ::lazy_graphql_client::scalars::*;
     };
 
     for path in files {
