@@ -9,10 +9,18 @@ graphql_client.workspace = true
 reqwest.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-tokio.workspace = true
-tokio-tungstenite.workspace = true
 futures-util.workspace = true
 chrono.workspace = true
+
+# Nativo: sockets TCP do tokio + TLS. Não compilam para wasm32.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+
+# Web: WebSocket do navegador (o reqwest já usa o fetch do navegador).
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+gloo-net.workspace = true
+gloo-timers.workspace = true
 
 [dev-dependencies]
 chrono.workspace = true
